@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Portfólio Victor Renan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d0b0c;--bg2:#151213;--bg3:#1d191a;--line:#2a2425;--ink:#f4efe9;--mute:#a59c98;--vinho:#7d1730;--vinho-claro:#d0455f;--ok:#4ade80;--warn:#f2c94c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight","Segoe UI",system-ui,sans-serif}
+  a{color:var(--vinho-claro)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(13,11,12,.92);backdrop-filter:blur(10px);z-index:10}
+  header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+  .logo{font-weight:800;letter-spacing:-.02em}.logo span{color:var(--vinho-claro)}
+  .tabs{display:flex;gap:4px;margin-left:24px}
+  .tabs button{background:none;border:0;padding:8px 14px;border-radius:99px;color:var(--mute);cursor:pointer}
+  .tabs button.on{background:var(--bg3);color:var(--ink)}
+  .sp{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;font-weight:600;border:1px solid var(--line);background:none;cursor:pointer;text-decoration:none;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.p:hover{background:var(--vinho-claro);border-color:var(--vinho-claro);color:#fff}
+  .btn.d{color:#ff8a9b}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.sm{padding:6px 12px;font-size:13px}
+  main{padding:34px 0 120px}
+  h1{font-size:34px;letter-spacing:-.03em;line-height:1.1}
+  h2{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+  .mute{color:var(--mute)}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px}
+  label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+  input[type=text],input[type=url],input[type=password],input[type=email],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--vinho-claro)}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+  .list{display:grid;gap:10px;margin-top:18px}
+  .row{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .row img{width:62px;height:96px;object-fit:cover;border-radius:8px;background:#000}
+  .row .f{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr .9fr;gap:8px}
+  .row .f input,.row .f select{padding:7px 10px;font-size:13.5px}
+  .row .acts{display:flex;gap:6px;align-items:center}
+  .row .acts label{margin:0;display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--ink);white-space:nowrap}
+  .icon{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer}
+  .icon:hover{border-color:var(--ink)}
+  .icon.del:hover{border-color:#ff8a9b;color:#ff8a9b}
+  .new{display:grid;grid-template-columns:260px 1fr;gap:24px}
+  .prev{background:#000;border-radius:14px;aspect-ratio:9/16;display:grid;place-items:center;overflow:hidden;color:var(--mute);font-size:13px;text-align:center;padding:10px}
+  .prev img{width:100%;height:100%;object-fit:contain}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-top:4px}
+  .seg button{background:none;border:0;padding:6px 14px;border-radius:99px;cursor:pointer;color:var(--mute)}
+  .seg button.on{background:var(--ink);color:var(--bg)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#1b1718;border-top:1px solid var(--line);z-index:20;transform:translateY(100%);transition:.25s}
+  .bar.on{transform:none}
+  .bar .wrap{display:flex;align-items:center;gap:14px;height:70px}
+  .msg{font-size:14px}
+  .msg.ok{color:var(--ok)}.msg.err{color:#ff8a9b}.msg.warn{color:var(--warn)}
+  .login{max-width:560px;margin:60px auto}
+  ol{padding-left:20px;color:var(--mute);font-size:14px}
+  ol li{margin:4px 0}
+  code{background:var(--bg3);padding:1px 6px;border-radius:6px;font-size:13px}
+  .links li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);list-style:none}
+  .links li code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hide{display:none!important}
+  progress{width:220px;accent-color:var(--vinho-claro)}
+  @media(max-width:860px){.row{grid-template-columns:52px 1fr}.row .acts{grid-column:1/-1;flex-wrap:wrap}.row .f{grid-template-columns:1fr 1fr}.new,.g2,.g3{grid-template-columns:1fr}.tabs{margin-left:0;overflow:auto}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" class="wrap login">
+  <h1>Painel do portfólio</h1>
+  <p class="mute" style="margin-top:8px">Só quem tem a chave de acesso do GitHub consegue alterar o site. Visitantes apenas veem o portfólio.</p>
+  <div class="card">
+    <div class="g2">
+      <div><label>Usuário do GitHub</label><input type="text" id="lOwner" autocomplete="username"></div>
+      <div><label>Repositório</label><input type="text" id="lRepo"></div>
+    </div>
+    <label>Chave de acesso (token do GitHub)</label>
+    <input type="password" id="lToken" placeholder="github_pat_..." autocomplete="current-password">
+    <p style="margin-top:16px"><button class="btn p" id="lGo">Entrar</button> <span class="msg" id="lMsg"></span></p>
+  </div>
+  <div class="card">
+    <h2>Como criar a chave (uma vez só)</h2>
+    <ol>
+      <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+      <li>Dê um nome, como <code>painel portfólio</code>, e escolha a validade.</li>
+      <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque o repositório do site.</li>
+      <li>Em <b>Permissions → Repository permissions → Contents</b>, escolha <b>Read and write</b>.</li>
+      <li>Clique em <b>Generate token</b>, copie e cole aqui. A chave fica salva só neste navegador. Use apenas no seu computador ou celular.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hide">
+<header><div class="wrap">
+  <span class="logo">painel<span>.</span></span>
+  <nav class="tabs" id="tabs">
+    <button class="on" data-t="videos">Vídeos</button>
+    <button data-t="site">Contatos e site</button>
+    <button data-t="links">Links rastreáveis</button>
+    <button data-t="visitas">Visitas e leads</button>
+  </nav>
+  <span class="sp"></span>
+  <a class="btn sm" id="verSite" href="../" target="_blank">Ver site ↗</a>
+  <button class="btn sm" id="sair">Sair</button>
+</div></header>
+
+<main class="wrap">
+  <!-- VIDEOS -->
+  <section data-p="videos">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+      <div><h1>Vídeos</h1><p class="mute">Edite, reordene ou remova. As mudanças só vão ao ar quando você clicar em <b>Publicar</b>.</p></div>
+      <button class="btn p" id="addOpen">+ Adicionar vídeo</button>
+    </div>
+
+    <div class="card hide" id="addBox">
+      <h2>Novo vídeo</h2>
+      <div class="seg" id="srcSeg"><button class="on" data-s="arquivo">Enviar arquivo</button><button data-s="link">Link (YouTube, Vimeo ou Drive)</button></div>
+      <div class="new" style="margin-top:16px">
+        <div>
+          <div class="prev" id="aPrev">A capa aparece aqui</div>
+          <div id="aCoverCtl" class="hide"><label>Escolha o quadro da capa</label><input type="range" id="aSeek" min="0" max="100" step="0.1" value="20" style="width:100%"></div>
+        </div>
+        <div>
+          <div id="aFileBox"><label>Arquivo de vídeo (.mp4). Exporte em 720p ou 1080p; até 90 MB</label><input type="file" id="aFile" accept="video/mp4,video/quicktime,video/webm"></div>
+          <div id="aLinkBox" class="hide">
+            <label>Link do vídeo</label><input type="url" id="aLink" placeholder="https://youtube.com/shorts/...">
+            <div class="g2">
+              <div><label>Formato</label><select id="aFmt"><option value="9:16">Vertical (9:16)</option><option value="16:9">Horizontal (16:9)</option></select></div>
+              <div><label>Capa (imagem). No YouTube é automática</label><input type="file" id="aImg" accept="image/*"></div>
+            </div>
+          </div>
+          <div class="g2">
+            <div><label>Título</label><input type="text" id="aTit" maxlength="80"></div>
+            <div><label>Categoria</label><select id="aCat"></select></div>
+          </div>
+          <label>Descrição (cliente · tipo de trabalho)</label><input type="text" id="aDesc" maxlength="120" placeholder="Ribeiros Advogados · tipografia cinética">
+          <label>Descrição em inglês (opcional)</label><input type="text" id="aDescEn" maxlength="120">
+          <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="aDest"> Marcar como destaque</label>
+          <p style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button class="btn p" id="aSave">Adicionar à lista</button>
+            <button class="btn" id="aCancel">Cancelar</button>
+            <span class="msg" id="aMsg"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- SITE -->
+  <section data-p="site" class="hide">
+    <h1>Contatos e site</h1>
+    <p class="mute">Campos vazios somem do site.</p>
+    <div class="card">
+      <h2>Contatos</h2>
+      <div class="g2">
+        <div><label>WhatsApp (com DDD)</label><input type="text" id="cWhats" placeholder="48 99999-9999"></div>
+        <div><label>E-mail</label><input type="email" id="cEmail"></div>
+        <div><label>LinkedIn</label><input type="url" id="cLinked"></div>
+        <div><label>Instagram</label><input type="url" id="cInsta"></div>
+      </div>
+      <div class="g2">
+        <div><label>Currículo em português (PDF)</label><input type="file" id="cCvPt" accept="application/pdf"><p class="mute" id="cCvPtNow" style="font-size:13px"></p></div>
+        <div><label>Currículo em inglês (PDF)</label><input type="file" id="cCvEn" accept="application/pdf"><p class="mute" id="cCvEnNow" style="font-size:13px"></p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Página inicial</h2>
+      <label>Clientes na faixa animada (separe por vírgula)</label><input type="text" id="cCli">
+      <label>Vídeos nos 3 celulares do topo</label>
+      <div class="g3"><select id="cH1"></select><select id="cH2"></select><select id="cH3"></select></div>
+    </div>
+    <div class="card">
+      <h2>Registro de visitas</h2>
+      <label>Endereço do registro (URL do Apps Script que termina em /exec)</label><input type="url" id="cReg" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section data-p="links" class="hide">
+    <h1>Links rastreáveis</h1>
+    <p class="mute">Crie um link para cada empresa ou recrutador. Quando a pessoa abrir, a planilha mostra o nome do link junto com tudo o que ela fez no site.</p>
+    <div class="card">
+      <div class="g3">
+        <div style="grid-column:span 2"><label>Para quem é o link</label><input type="text" id="kName" placeholder="Spark Growth, recrutadora Ana"></div>
+        <div><label>Idioma do site</label><select id="kLang"><option value="">Automático</option><option value="pt">Português</option><option value="en">Inglês</option></select></div>
+      </div>
+      <p style="margin-top:14px"><button class="btn p" id="kGo">Criar link</button></p>
+      <ul class="links" id="kList" style="margin-top:16px"></ul>
+    </div>
+  </section>
+
+  <!-- VISITAS -->
+  <section data-p="visitas" class="hide">
+    <h1>Visitas e leads</h1>
+    <p class="mute">Os registros vão para uma planilha privada sua no Google. Só você tem acesso.</p>
+    <div class="card">
+      <label>Link da planilha (fica salvo só neste navegador)</label><input type="url" id="vSheet" placeholder="https://docs.google.com/spreadsheets/d/...">
+      <p style="margin-top:14px"><a class="btn p" id="vOpen" target="_blank" rel="noopener">Abrir planilha ↗</a></p>
+      <h2 style="margin-top:26px">O que cada aba mostra</h2>
+      <ol>
+        <li><b>eventos</b>: tudo o que aconteceu, linha por linha: visita, vídeo aberto, quanto assistiu, clique em contato.</li>
+        <li><b>visitantes</b>: um resumo por visitante, com o link de origem, quantos vídeos viu e se clicou em contato.</li>
+        <li><b>videos</b>: os vídeos mais abertos e o tempo total assistido de cada um.</li>
+        <li><b>leads</b>: quem preencheu o formulário de contato, com nome, contato, empresa e mensagem.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar"><div class="wrap">
+  <span class="msg warn" id="pendTxt">Há alterações não publicadas</span>
+  <progress id="prog" class="hide" max="100" value="0"></progress>
+  <span class="sp"></span>
+  <button class="btn" id="discard">Descartar</button>
+  <button class="btn p" id="publish">Publicar</button>
+</div></div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

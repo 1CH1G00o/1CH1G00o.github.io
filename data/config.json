@@ -1,0 +1,24 @@
+{
+  "contatos": {
+    "whatsapp": "",
+    "email": "",
+    "linkedin": "https://www.linkedin.com/in/victor-renan-1233412ba",
+    "instagram": "https://www.instagram.com/estudio_nexuss",
+    "curriculo_pt": "",
+    "curriculo_en": ""
+  },
+  "clientes": [
+    "Ribeiros Advogados",
+    "Coopermin",
+    "Spassus",
+    "Baru",
+    "Tesselar",
+    "PULQ Produções"
+  ],
+  "hero": [
+    "dividas",
+    "wolf-control",
+    "coopermin-institucional"
+  ],
+  "registro_url": "https://script.google.com/macros/s/AKfycbwOxxBxBgAMWl8hcoz2auVIKqEUAh-k2DYBp7q3W27d-oHb-Y_Uqf-SKP1PivATDh3X/exec"
+}

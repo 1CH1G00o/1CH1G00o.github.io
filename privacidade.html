@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade · Victor Renan</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  main{max-width:720px;margin:0 auto;padding:70px 28px 90px}
+  h1{font-size:44px;margin:0 0 24px}
+  h2{font-size:22px;letter-spacing:-.02em;margin:34px 0 10px}
+  p,li{color:#d8d0cb;margin-bottom:10px}
+  ul{padding-left:20px}
+  .back{color:var(--mute);font-size:14px}
+  button.btn{margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Voltar ao portfólio</a>
+  <h1>Privacidade</h1>
+  <p>Este é o portfólio pessoal de Victor Renan Santos, editor de vídeo. Este texto explica o que o site registra e por quê.</p>
+
+  <h2>O que é registrado</h2>
+  <ul>
+    <li>Páginas e seções visitadas, de onde a visita veio (por exemplo, LinkedIn) e se o aparelho é celular ou computador.</li>
+    <li>Quais vídeos foram abertos, por quanto tempo foram assistidos e cliques nos botões de contato.</li>
+    <li>Se você chegou por um link personalizado que eu enviei (com <code>?ref=</code> no endereço), o nome desse link fica junto da visita.</li>
+    <li>Se você aceitar o aviso, um código aleatório fica guardado no seu navegador para reconhecer visitas seguintes. Ele não contém seu nome nem dados pessoais.</li>
+    <li>Se você preencher o formulário de contato, guardo o que você escreveu (nome, contato, empresa e mensagem).</li>
+  </ul>
+  <p>O site não registra endereço IP, localização exata nem usa ferramentas de publicidade de terceiros.</p>
+
+  <h2>Para que serve</h2>
+  <p>Para entender quais trabalhos interessam a quem visita, melhorar o portfólio e responder a quem pediu contato. Os dados ficam em uma planilha privada, acessada só por mim, e não são vendidos nem repassados.</p>
+
+  <h2>Por quanto tempo</h2>
+  <p>Os registros de navegação são apagados em até 12 meses. Os contatos do formulário ficam enquanto houver conversa sobre um projeto ou vaga.</p>
+
+  <h2>Seus direitos (LGPD)</h2>
+  <p>Você pode pedir acesso, correção ou exclusão dos seus dados pelo formulário de contato do site ou pelo LinkedIn. Também pode recusar o registro agora:</p>
+  <button class="btn s" onclick="try{localStorage.setItem('vr_consent','no');localStorage.removeItem('vr_vid');localStorage.removeItem('vr_ref');}catch(e){};this.textContent='Registro desativado neste navegador'">Desativar o registro neste navegador</button>
+
+  <h2>English</h2>
+  <p>This portfolio records which pages and videos are viewed, how long videos are watched and clicks on contact buttons, to understand what visitors are interested in. If you accept the notice, a random code is stored in your browser to recognize return visits. No IP address or third-party advertising tools are used. Contact form data is used only to reply to you. You can ask for your data to be deleted through the contact form or LinkedIn, or turn off recording with the button above.</p>
+</main>
+</body>
+</html>

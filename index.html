@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Renan · Editor de vídeo e motion designer</title>
+<meta name="description" content="Portfólio de Victor Renan, editor de vídeo e motion designer: motion graphics, tipografia cinética, documentário, campanhas e talking head.">
+<meta property="og:title" content="Victor Renan · Editor de vídeo e motion designer">
+<meta property="og:description" content="Motion graphics, tipografia cinética, documentário, campanhas e talking head.">
+<meta property="og:image" content="capas/dividas.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237d1730'/><path d='M12 9l12 7-12 7z' fill='%23f4efe9'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">victor renan<span>.</span></a>
+  <div class="links"><a href="#trabalhos" data-i18n="nav.work">Trabalhos</a><a href="#sobre" data-i18n="nav.about">Sobre</a><a href="#contato" data-i18n="nav.contact">Contato</a></div>
+  <button class="lang" id="lang" aria-label="Mudar idioma / change language"><b>PT</b> / EN</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow"><i></i><span data-i18n="hero.eyebrow">Disponível para projetos</span></div>
+    <h1 data-i18n-html="hero.title">Vídeos que<br><span class="rot"><span>prendem.</span><span>explicam.</span><span>vendem.</span><span>emocionam.</span></span><br><em>editados</em> com ritmo.</h1>
+    <p class="lead" data-i18n-html="hero.lead">Sou <b>Victor Renan</b>, editor de vídeo e motion designer há mais de 2 anos. Faço <b>motion graphics, tipografia cinética</b>, documentário, campanha e talking head para marcas e especialistas.</p>
+    <div class="cta">
+      <a class="btn p" href="#trabalhos" data-i18n="hero.cta1">Ver trabalhos ↓</a>
+      <a class="btn s" href="#contato" data-i18n="hero.cta2">Falar comigo</a>
+    </div>
+  </div>
+  <div class="phones" id="phones"></div>
+</div></header>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<section id="trabalhos"><div class="wrap">
+  <div class="head">
+    <h2 data-i18n-html="work.title">Trabalhos <em>selecionados</em></h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all" data-i18n="f.all">Todos</button>
+      <button data-f="motion" data-i18n="f.motion">Motion graphics</button>
+      <button data-f="doc" data-i18n="f.doc">Documentário</button>
+      <button data-f="camp" data-i18n="f.camp">Campanhas</button>
+      <button data-f="th" data-i18n="f.th">Talking head</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="about" id="sobre"><div class="wrap">
+  <div>
+    <h2 data-i18n-html="about.title">Edição com <em>intenção.</em></h2>
+    <p class="big" data-i18n-html="about.text">Cada vídeo tem um objetivo: <em>engajar, informar, vender ou emocionar.</em> Eu edito a partir dele, com gancho forte, ritmo de fala respeitado e motion que destaca o que o espectador precisa lembrar.</p>
+    <div class="tools">
+      <span>After Effects</span><span>Premiere Pro</span><span>CapCut</span><span>Remotion</span><span data-i18n="tools.claude">Claude (automação de cortes)</span><span>Higgsfield (B-roll)</span><span>Color</span><span data-i18n="tools.audio">Áudio</span>
+    </div>
+  </div>
+  <ul class="facts">
+    <li><span data-i18n="facts.exp">Experiência</span><span data-i18n-html="facts.expv">Editor na PULQ Produções<br>jan. 2024 – nov. 2026</span></li>
+    <li><span data-i18n="facts.studio">Estúdio</span><span data-i18n="facts.studiov">Fundador do Nexus</span></li>
+    <li><span data-i18n="facts.ads">Anúncios</span><span data-i18n="facts.adsv">Meta Ads e TikTok Ads, com variações para teste A/B</span></li>
+    <li><span data-i18n="facts.lang">Idiomas</span><span data-i18n="facts.langv">Português e inglês fluente</span></li>
+    <li><span data-i18n="facts.fmt">Formatos</span><span data-i18n="facts.fmtv">Vertical (9:16) e horizontal (16:9)</span></li>
+  </ul>
+</div></section>
+
+<section class="contact" id="contato"><div class="wrap">
+  <div class="eyebrow" style="justify-content:center"><i></i><span data-i18n="contact.eyebrow">Aberto a vagas e freelas</span></div>
+  <h2 data-i18n-html="contact.title">Vamos editar<br><em>algo juntos?</em></h2>
+  <div class="cta" id="contacts"></div>
+
+  <form class="form" id="leadForm" hidden>
+    <h3 data-i18n="form.title">Tem um projeto ou uma vaga?</h3>
+    <p class="sub" data-i18n="form.sub">Deixe seu contato que eu respondo.</p>
+    <div class="row">
+      <input name="nome" required maxlength="120" data-i18n-ph="form.name" placeholder="Seu nome">
+      <input name="empresa" maxlength="120" data-i18n-ph="form.company" placeholder="Empresa (opcional)">
+    </div>
+    <input name="contato" required maxlength="160" data-i18n-ph="form.contact" placeholder="E-mail ou WhatsApp">
+    <textarea name="mensagem" maxlength="2000" data-i18n-ph="form.msg" placeholder="Conte um pouco sobre o projeto"></textarea>
+    <input name="site" tabindex="-1" autocomplete="off" style="display:none">
+    <small data-i18n-html="form.legal">Ao enviar, você concorda com a <a href="privacidade.html">política de privacidade</a>.</small>
+    <button class="btn p" type="submit" data-i18n="form.send">Enviar</button>
+    <p class="ok" id="formOk" hidden data-i18n="form.ok">Recebido! Obrigado, respondo em breve.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="ano">2026</span> Victor Renan Santos</span><span><span data-i18n="footer.role">Editor de vídeo e motion designer</span> · <a href="privacidade.html" data-i18n="footer.privacy">Privacidade</a></span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="x" id="modalX" aria-label="Fechar">×</button>
+  <div class="box"><div id="player"></div><div class="txt"><h3 id="mt"></h3><p id="mp"></p>
+    <a class="btn p" href="#contato" id="modalCta" data-i18n="modal.cta">Quero um vídeo assim</a></div></div>
+</div>
+
+<div class="consent" id="consent">
+  <p data-i18n-html="consent.text">Este site registra quais vídeos são vistos para eu entender o que interessa a quem visita. <a href="privacidade.html">Saiba mais</a>.</p>
+  <button class="btn s" id="cNo" data-i18n="consent.no">Recusar</button>
+  <button class="btn p" id="cYes" data-i18n="consent.yes">Aceitar</button>
+</div>
+
+<script src="assets/track.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
+</body>
+</html>
