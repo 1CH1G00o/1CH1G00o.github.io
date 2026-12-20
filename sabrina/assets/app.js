@@ -30,7 +30,7 @@
   document.getElementById("marquee").innerHTML=one+one;
   document.getElementById("year").textContent=new Date().getFullYear();
 
-  document.getElementById("phones").innerHTML=HERO.map(function(id){var v=byId(id);
+  var ph=document.getElementById("phones");if(ph)ph.innerHTML=HERO.map(function(id){var v=byId(id);
     return '<div class="phone" data-id="'+id+'"><video muted loop playsinline autoplay preload="metadata" poster="'+esc(v.cover)+'" src="'+esc(v.video)+'"></video><span class="tag">'+esc(v.title)+'</span></div>';}).join("");
   document.querySelectorAll(".phone").forEach(function(p){p.onclick=function(){open(byId(p.dataset.id))}});
 
