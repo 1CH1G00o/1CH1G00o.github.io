@@ -19,7 +19,7 @@
     ["imposto-zero","Zero tax","M.A. · tax content","th",52,0,"imposto-zero"],
     ["cobrado-novamente","Charged again","Ribeiros Advogados","th",65,0,"cobrado-novamente"]
   ].map(function(a){return {id:a[6],title:a[1],desc:a[2],cat:a[3],dur:a[4],feat:!!a[5],video:"videos/"+a[0]+".mp4",cover:"covers/"+a[0]+".jpg"};});
-  var HERO=["dividas","wolf-control-v3","coopermin-institucional"];
+  var HERO=["dividas","wolf-control-v3","criativos-150"];
   var CLIENTS=["Ribeiros Advogados","Coopermin","Spassus","Baru","Tesselar","Nexus Studio"];
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -51,7 +51,12 @@
     g.querySelectorAll(".card").forEach(function(c){c.classList.toggle("hide",b.dataset.f!=="all"&&c.dataset.c!==b.dataset.f)});};});
 
   var modal=document.getElementById("modal"),player=document.getElementById("player");
-  function open(v){if(!v)return;
+  var curI=-1;
+  function visible(){return V.filter(function(v){var c=g.querySelector('[data-id="'+v.id+'"]');return c&&!c.classList.contains("hide")})}
+  function step(d){var L=visible();if(!L.length)return;var i=L.indexOf(V[curI]);open(L[(i+d+L.length)%L.length]);}
+  document.getElementById("prevV").onclick=function(){step(-1)};
+  document.getElementById("nextV").onclick=function(){step(1)};
+  function open(v){if(!v)return;curI=V.indexOf(v);
     document.getElementById("mt").textContent=v.title;document.getElementById("mp").textContent=v.desc;
     player.innerHTML='<video class="v916" controls autoplay playsinline poster="'+esc(v.cover)+'" src="'+esc(v.video)+'"></video>';
     modal.classList.add("on");document.body.style.overflow="hidden";}
@@ -59,5 +64,10 @@
   document.getElementById("modalX").onclick=close;
   document.getElementById("modalCta").onclick=close;
   modal.addEventListener("click",function(e){if(e.target===modal)close()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+  document.addEventListener("keydown",function(e){if(!modal.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+  g.querySelectorAll(".card").forEach(function(c){c.classList.add("reveal")});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}})},{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(i%4)*80+"ms";io.observe(el)});
+  } else document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
 })();

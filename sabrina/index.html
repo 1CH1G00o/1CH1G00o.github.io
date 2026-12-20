@@ -6,16 +6,19 @@
 <title>Sabrina Rodriguez · Portfolio</title>
 <meta name="description" content="Portfolio of Sabrina Rodriguez. Co-founder of Nexus Studio. Video editing, motion graphics and campaigns for brands and experts worldwide.">
 <meta property="og:title" content="Sabrina Rodriguez · Portfolio">
+<meta name="theme-color" content="#0b0a14">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://1ch1g00o.github.io/sabrina/covers/dividas.jpg">
 <meta property="og:description" content="Co-founder of Nexus Studio. Video editing, motion graphics and campaigns for brands and experts worldwide.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text x='16' y='23' font-size='20' font-family='Georgia' font-style='italic' text-anchor='middle' fill='white'>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#">sabrina rodriguez<span>.</span></a>
-  <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <a class="btn p sm" href="#contact">Hire me</a>
 </div></nav>
 
@@ -28,6 +31,11 @@
       <a class="btn p" href="#work">See my work ↓</a>
       <a class="btn s" href="#contact">Get in touch</a>
     </div>
+    <ul class="stats">
+      <li><b data-count="18">18</b><span>projects shown</span></li>
+      <li><b data-count="6">6</b><span>brands served</span></li>
+      <li><b>9:16 · 16:9</b><span>every format</span></li>
+    </ul>
   </div>
   <div class="phones" id="phones"></div>
 </div></header>
@@ -38,6 +46,26 @@
   <div class="head"><h2>Selected <em>work</em></h2>
     <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="motion">Motion graphics</button><button data-f="doc">Documentary</button><button data-f="camp">Campaigns</button><button data-f="th">Talking head</button></div></div>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="head"><h2>What we <em>do</em></h2><p class="sub">From a raw recording to a finished video, ready to post or run as an ad.</p></div>
+  <div class="svc">
+    <article class="reveal"><span class="ic">✦</span><h3>Motion graphics</h3><p>Kinetic typography, 3D and UI animation that turn ideas into visuals people remember.</p></article>
+    <article class="reveal"><span class="ic">◉</span><h3>Talking head</h3><p>Expert content edited with a strong hook, clean cuts and on-screen text that keeps viewers watching.</p></article>
+    <article class="reveal"><span class="ic">▲</span><h3>Ads &amp; campaigns</h3><p>Short creatives for Meta and TikTok, delivered with variations for A/B testing.</p></article>
+    <article class="reveal"><span class="ic">◐</span><h3>Documentary</h3><p>Brand stories and mini-docs with real people, built around emotion and narrative.</p></article>
+  </div>
+</div></section>
+
+<section class="process" id="process"><div class="wrap">
+  <div class="head"><h2>How we <em>work</em></h2><p class="sub">Simple, remote and clear at every step.</p></div>
+  <ol class="steps">
+    <li class="reveal"><b>01</b><h3>Brief</h3><p>You share the goal, the footage and references. We align on format, length and deadline.</p></li>
+    <li class="reveal"><b>02</b><h3>Edit</h3><p>We cut for rhythm, add motion, color and sound design.</p></li>
+    <li class="reveal"><b>03</b><h3>Review</h3><p>You get a preview link and send notes. Revisions are included.</p></li>
+    <li class="reveal"><b>04</b><h3>Delivery</h3><p>Final files in every format you need, ready to publish.</p></li>
+  </ol>
 </div></section>
 
 <section class="about" id="about"><div class="wrap">
@@ -62,16 +90,19 @@
     <a class="btn p" href="https://wa.me/5548988118235" target="_blank" rel="noopener">WhatsApp</a>
     <a class="btn s" href="mailto:sabrinarodriguezrojas@hotmail.com">Email</a>
   </div>
-  <p class="direct">sabrinarodriguezrojas@hotmail.com · +55 48 98811-8235</p>
+  <p class="direct"><a href="mailto:sabrinarodriguezrojas@hotmail.com">sabrinarodriguezrojas@hotmail.com</a> · <a href="https://wa.me/5548988118235" target="_blank" rel="noopener">+55 48 98811-8235</a></p>
+  <p class="tz">Based in Brazil (UTC−3) · working with clients in any time zone</p>
 </div></section>
 
 <footer><div class="wrap"><span>© <span id="year">2026</span> Sabrina Rodriguez</span><span>Co-founder of Nexus Studio</span></div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="x" id="modalX" aria-label="Close">×</button>
+  <button class="nav-v prev" id="prevV" aria-label="Previous video">‹</button><button class="nav-v next" id="nextV" aria-label="Next video">›</button>
   <div class="box"><div id="player"></div><div class="txt"><h3 id="mt"></h3><p id="mp"></p>
     <a class="btn p" href="#contact" id="modalCta">I want something like this</a></div></div>
 </div>
-<script src="assets/app.js?v=3"></script>
+<a class="wa" href="https://wa.me/5548988118235" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>
