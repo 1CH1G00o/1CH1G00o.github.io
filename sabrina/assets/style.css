@@ -144,7 +144,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 @media (max-width:900px){
   .hero .wrap,.about .wrap{grid-template-columns:1fr}
-  .phones{height:430px;transform:scale(.82);transform-origin:left top}
+  .phones{width:475px;height:400px;left:50%;margin-left:-237px;transform:scale(.74);transform-origin:top center;margin-bottom:-40px}
+  .hero{padding:48px 0 40px}
+  .stats{gap:22px 28px}
+  .stats b{font-size:24px}
+  .direct a{display:block;margin:4px 0}
+  .direct{font-size:14px}
+  .direct .dot{display:none}
+  footer{padding-bottom:90px}
+  footer .wrap{flex-direction:column;gap:4px}
+  section{padding:70px 0}
   .grid{grid-template-columns:repeat(2,1fr)}
   .links{display:none}
   .svc,.steps{grid-template-columns:1fr}
