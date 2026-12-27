@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src *  data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Novelo: investigação por vínculos</title>
+<meta name="description" content="Ferramenta aberta de análise de vínculos: monte grafos, cruze fontes públicas e compare imagens.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23d8432b' stroke-width='2.6' stroke-linecap='round'><circle cx='14' cy='14' r='11'/><path d='M5 9c7 0 14 5 17 12M4 16c5 0 10 3 13 8M12 3c6 2 11 7 13 12M22 21c2 4 5 6 9 6'/></svg>">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="topo">
+  <button class="ic so-estreito" data-acao="gaveta-esq" aria-label="Abrir paleta"></button>
+  <a class="marca" href="./" aria-label="Novelo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M5 9c7 0 14 5 17 12M4 16c5 0 10 3 13 8M12 3c6 2 11 7 13 12M22 21c2 4 5 6 9 6"/></svg><span>novelo</span></a>
+  <nav id="menus" aria-label="Menu principal"></nav>
+  <div id="vistas" role="tablist" aria-label="Vista"></div>
+  <div class="dir">
+    <label id="busca"><span class="ic-s" data-ic="search"></span><input type="search" placeholder="Achar no grafo" aria-label="Achar no grafo"></label>
+    <button id="servidor" class="estado"></button>
+    <button class="ic so-estreito" data-acao="gaveta-dir" aria-label="Abrir detalhes"></button>
+  </div>
+  <i id="fio" aria-hidden="true"></i>
+</header>
+<div id="abas" role="tablist" aria-label="Grafos abertos"></div>
+<main>
+  <aside id="esq"><div class="abas-lado" id="abas-esq" role="tablist"></div><div id="painel-esq"></div></aside>
+  <section id="palco">
+    <div id="v-grafo" class="vista"><canvas id="tela" tabindex="0" aria-label="Grafo de vínculos"></canvas><div id="vazio" hidden></div><div id="barra" role="toolbar" aria-label="Ferramentas do grafo"></div></div>
+    <div id="v-lista" class="vista" hidden></div>
+    <div id="v-imagens" class="vista" hidden></div>
+  </section>
+  <aside id="dir"><canvas id="mini" aria-label="Visão geral"></canvas><div id="inspetor"></div></aside>
+</main>
+<section id="registro" class="fechado"><button id="registro-t" aria-expanded="false"></button><div id="registro-c"></div></section>
+<div id="avisos" role="status" aria-live="polite"></div>
+<noscript>O Novelo precisa de JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

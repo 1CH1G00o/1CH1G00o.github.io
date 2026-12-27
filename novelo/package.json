@@ -1,0 +1,1 @@
+{ "name": "novelo", "version": "1.0.0", "private": true, "type": "module", "license": "MIT", "scripts": { "test": "node --test testes/*.test.mjs && python3 -m unittest discover -s testes -p 'teste_*.py'" } }

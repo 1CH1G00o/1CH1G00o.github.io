@@ -1,0 +1,4 @@
+// IndexedDB: tudo fica neste navegador.
+let db; const abrir = () => db ||= new Promise((ok, no) => { const r = indexedDB.open('novelo', 1); r.onupgradeneeded = () => { for (const s of ['grafos', 'kv', 'imagens']) r.result.createObjectStore(s); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const op = async (loja, modo, fn) => { const t = (await abrir()).transaction(loja, modo), q = fn(t.objectStore(loja)); return new Promise((ok, no) => { t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); };
+export const ler = (l, k) => op(l, 'readonly', s => s.get(k)), gravar = (l, k, v) => op(l, 'readwrite', s => s.put(v, k)), apagar = (l, k) => op(l, 'readwrite', s => s.delete(k)), todos = l => op(l, 'readonly', s => s.getAll()), limpar = l => op(l, 'readwrite', s => s.clear());

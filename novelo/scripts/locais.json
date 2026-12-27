@@ -1,0 +1,3 @@
+[
+  { "id": "exemplo_maltego", "nome": "Domínios acima (exemplo em XML)", "entrada": ["dominio"], "descricao": "Script no formato local do Maltego.", "comando": ["python3", "exemplo_maltego.py"] }
+]
