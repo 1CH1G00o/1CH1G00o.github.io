@@ -1,108 +1,358 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sabrina Rodriguez · Portfolio</title>
-<meta name="description" content="Portfolio of Sabrina Rodriguez. Co-founder of Nexus Studio. Video editing, motion graphics and campaigns for brands and experts worldwide.">
-<meta property="og:title" content="Sabrina Rodriguez · Portfolio">
-<meta name="theme-color" content="#0b0a14">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://1ch1g00o.github.io/sabrina/covers/dividas.jpg">
-<meta property="og:description" content="Co-founder of Nexus Studio. Video editing, motion graphics and campaigns for brands and experts worldwide.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text x='16' y='23' font-size='20' font-family='Georgia' font-style='italic' text-anchor='middle' fill='white'>S</text></svg>">
+<title>Sabrina Rodriguez | Edição de vídeo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Jersey+15&family=Jersey+25&family=Merienda:wght@900&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet" id="letras" media="print" onload="this.media='all';document.dispatchEvent(new Event('letras'))">
+<style>
+:root{
+  --tinta:#16233f; --papel:#fff; --ceu:#9c9bff; --sol:#ffd94a; --tomate:#e8405f; --rosa:#ffbcc0;
+  --grito:"Jersey 25","Courier New",monospace;
+  --pixel:"Jersey 15","Courier New",monospace;
+  --texto:"Schibsted Grotesk","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);font-weight:500;color:var(--tinta);background:var(--sol);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--papel);outline-offset:2px;box-shadow:0 0 0 8px var(--tinta)}
+
+/* ---------- abertura ---------- */
+.abertura{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--ceu);border-bottom:8px solid var(--tinta)}
+#jogo{position:absolute;left:0;top:0;image-rendering:pixelated}
+.topo{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:flex-end;gap:26px;padding:20px clamp(16px,4vw,48px);font-family:var(--pixel);font-weight:400;font-size:26px}
+.topo{color:#fff;text-shadow:2px 2px 0 var(--tinta)}.topo a{color:#fff;text-underline-offset:4px;padding:8px 0}
+.titulo{position:absolute;z-index:2;left:0;right:0;top:8%;text-align:center;pointer-events:none}
+.titulo h1{min-height:min(21.4vw,35vh);display:flex;justify-content:center;align-items:flex-end}
+.titulo h1 canvas{display:block;flex:none;image-rendering:pixelated;animation:cai .5s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*60ms) backwards,boia 2.4s steps(1) calc(var(--i)*-300ms + .9s) infinite}
+@keyframes cai{from{transform:translateY(-120vh)}}
+@keyframes boia{0%,100%{transform:none}25%,75%{transform:translateY(calc(var(--p)*-1))}50%{transform:translateY(calc(var(--p)*-2))}}
+.titulo p{display:inline-block;margin-top:clamp(18px,3.4vh,38px);background:var(--papel);border:4px solid var(--tinta);padding:7px 16px;font-weight:700;font-size:clamp(15.5px,1.7vw,21px);transform:rotate(-1.5deg)}
+.start{pointer-events:auto;display:block;width:max-content;margin:clamp(16px,3vh,30px) auto 0;font-family:var(--pixel);font-weight:400;line-height:1;font-size:clamp(28px,2.9vw,37px);background:var(--tomate);color:#fff;border:5px solid var(--tinta);padding:10px 26px;box-shadow:6px 6px 0 var(--tinta)}
+@media(min-width:821px){.chamada{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:clamp(12px,2.4vh,26px)}.chamada p,.chamada .start{margin:0}}
+.start:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--tinta)}
+.start:active{transform:translate(6px,6px);box-shadow:none}
+
+/* ---------- virada ---------- */
+.virada{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;visibility:hidden}
+.virada i{position:absolute;inset:-60%;background:repeating-conic-gradient(var(--ceu) 0 9deg,var(--rosa) 9deg 18deg);clip-path:circle(0)}
+.virada b{position:relative;font-family:var(--grito);font-weight:400;font-size:clamp(90px,20vw,320px);color:#fff;-webkit-text-stroke:clamp(8px,1.4vw,20px) var(--tinta);paint-order:stroke fill;transform:scale(0)}
+.virada.vai{visibility:visible}
+.virada.vai i{animation:abre .95s ease-in-out both}
+.virada.vai b{animation:grita .95s both}
+@keyframes abre{0%{clip-path:circle(0)}40%,60%{clip-path:circle(75%)}100%{clip-path:circle(75%);opacity:0}}
+@keyframes grita{0%,12%{transform:scale(0) rotate(-20deg)}35%{transform:scale(1.15) rotate(-7deg)}45%,70%{transform:scale(1) rotate(-5deg);opacity:1}100%{transform:scale(1.7) rotate(-3deg);opacity:0}}
+
+/* ---------- escolha o vídeo ---------- */
+.fases{position:relative;min-height:100vh;padding:clamp(34px,6vh,60px) clamp(16px,4vw,56px) 150px;background:#ffdcb0;overflow:hidden}
+#areia{position:absolute;left:0;top:0;image-rendering:pixelated}
+/* à noite e no fim da tarde, a areia e o mar mudam de cor junto com a abertura */
+.fases,.mar{isolation:isolate}
+.hora-noite .ficha,.hora-noite .escolha{color:#fff6e6}
+.hora-noite .grade button{box-shadow:6px 6px 0 rgba(18,22,66,.5)}.hora-noite .tela::before{box-shadow:9px 9px 0 rgba(18,22,66,.5)}
+.mesa{position:relative;z-index:2;max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(260px,calc((100vh - 200px)*.5625)) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.tela{position:relative;z-index:1;isolation:isolate;aspect-ratio:9/16;width:100%;max-width:440px;transform:rotate(-1.6deg)}
+/* toalha: listras na cor do video escolhido, com franja nas pontas */
+.tela::before{content:"";position:absolute;inset:-24px -27px;border:6px solid var(--tinta);background:repeating-linear-gradient(90deg,var(--cor) 0 30px,#fff6e6 30px 42px,var(--cor) 42px 48px,#fff6e6 48px 60px);box-shadow:9px 9px 0 rgba(190,110,90,.45)}
+.tela::after{content:"";position:absolute;inset:-36px -21px;z-index:-1;background:repeating-linear-gradient(90deg,var(--tinta) 0 6px,#fff6e6 6px 12px)}
+.tela>button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:6px solid var(--tinta);background:var(--tinta);overflow:hidden}
+.tela video{width:100%;height:100%;object-fit:cover;display:block}
+.tela .ver{position:absolute;left:0;right:0;bottom:0;background:var(--tinta);color:#fff;font-family:var(--pixel);font-weight:400;font-size:29px;line-height:1;padding:11px}
+.tela>button:hover .ver{background:var(--tomate)}
+.ficha{min-height:clamp(190px,27vh,250px);display:flex;flex-direction:column;justify-content:flex-end}
+.ficha h2{font-family:var(--grito);font-weight:400;font-size:clamp(54px,7.4vw,112px);line-height:.82;text-wrap:balance}
+.ficha p{margin-top:12px;font-size:19px;font-weight:700}
+.escolha{font-family:var(--pixel);font-weight:400;font-size:29px;margin:26px 0 12px}
+.grade{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:13px;list-style:none;padding:0}
+.grade button{display:block;width:100%;aspect-ratio:3/4;padding:0;border:4px solid #fff6e6;outline:3px solid var(--tinta);background:var(--tinta);overflow:hidden;box-shadow:6px 6px 0 rgba(190,110,90,.45)}
+.grade img{width:100%;height:100%;object-fit:cover;display:block}
+.grade button[aria-pressed=true]{border-color:#fff;outline:5px solid var(--tomate);position:relative;z-index:2;transform:scale(1.12)}
+.zap{display:inline-block;margin-top:34px;background:#4a1f9e;color:#fff;border:5px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);padding:10px 22px;font-family:var(--pixel);font-size:29px;line-height:1.05;text-decoration:none}
+.zap:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--tinta)}
+
+/* ---------- mergulho: sobre e contato ---------- */
+.mar{position:relative;overflow:hidden;background:#4654a8;color:#fff}
+#agua{position:absolute;left:0;top:0;image-rendering:pixelated}
+.sobre{position:relative;z-index:2;padding:clamp(70px,13vh,130px) clamp(16px,4vw,56px)}
+.ficha-rpg{max-width:1080px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:30px 44px;padding:34px;background:#fff6e6;color:var(--tinta);border:6px solid var(--tinta);box-shadow:inset 0 0 0 5px #fff6e6,inset 0 0 0 9px #b9a8e6,12px 12px 0 rgba(27,31,78,.5)}
+.perfil canvas{display:block;width:100%;image-rendering:pixelated;border:6px solid var(--tinta)}
+.nivel{background:var(--tinta);color:#fff;text-align:center;font-family:var(--pixel);font-size:29px;line-height:1;padding:10px}
+.dados h2{line-height:1}
+#nome-ficha{display:block}
+#nome-ficha canvas{display:block;margin:auto}
+.dados dl{margin-top:12px}
+.dados dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:baseline;padding:7px 0;border-top:3px dotted #b9a8e6}
+.dados dt,.ficha-rpg h3{font-family:var(--pixel);font-weight:400;color:#4a1f9e}
+.dados dt{font-size:27px;line-height:1}
+.dados dd{margin:0;font-size:18px;font-weight:700}
+.ficha-rpg h3{font-size:32px;line-height:1;margin-bottom:12px}
+.golpes{grid-column:1/-1;display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 44px}
+.golpes h3{grid-column:1/-1}
+#poderes{display:grid;gap:4px}
+#poderes button{position:relative;text-align:left;border:0;background:none;font-family:var(--pixel);font-size:29px;line-height:1;padding:9px 10px 9px 34px}
+#poderes button::before{content:"";position:absolute;left:10px;top:12px;border:8px solid transparent;border-left:12px solid #e8405f;opacity:0}
+#poderes button:hover{background:#efe6ff}
+#poderes button[aria-pressed=true]{background:#dccffa}
+#poderes button[aria-pressed=true]::before{opacity:1}
+.balao{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;background:#fff;border:5px solid var(--tinta);padding:20px 22px;min-height:170px}
+.balao p{font-size:clamp(20px,2vw,25px);line-height:1.35;font-weight:700}
+#fitas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px 12px;list-style:none;padding:0;width:100%}
+#fitas button{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font-weight:700;font-size:12.5px;line-height:1.25}
+#fitas span{display:block;overflow-wrap:break-word}
+#fitas img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:4px solid var(--tinta);margin-bottom:6px}
+#fitas button:hover img{border-color:var(--tomate)}
+.mochila{grid-column:1/-1}
+.mochila ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.mochila li{background:#dccffa;border:4px solid var(--tinta);font-family:var(--pixel);font-size:26px;line-height:1;padding:8px 14px}
+.contato{position:relative;z-index:2;text-align:center;padding:40px 16px 190px;min-height:86vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.contato h2{font-family:var(--grito);font-weight:400;font-size:clamp(76px,14vw,210px);line-height:.8;color:var(--sol);text-shadow:6px 6px 0 #1b1f4e}
+.conta{font-family:var(--grito);font-size:clamp(100px,15vw,200px);line-height:.95;text-shadow:6px 6px 0 #1b1f4e}
+.conta.bate{animation:pulsa .35s steps(4)}
+@keyframes pulsa{from{transform:scale(1.35)}}
+.recado{font-size:clamp(20px,2.1vw,27px);font-weight:700;max-width:24em;line-height:1.35}
+.fichas{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:28px}
+.fichas .zap{margin:0;background:var(--tomate);border-color:#1b1f4e;box-shadow:6px 6px 0 #1b1f4e}
+.fichas .claro{background:#fff6e6;color:var(--tinta)}
+@media(max-width:820px){
+  .ficha-rpg{grid-template-columns:minmax(0,1fr);padding:24px 20px;gap:26px}
+  .perfil{width:min(230px,70%);margin:auto}
+  .dados dl div{grid-template-columns:92px minmax(0,1fr)}
+  .golpes{grid-template-columns:minmax(0,1fr)}
+  .balao{margin-top:12px;min-height:200px}
+  .contato{padding-bottom:210px}
+  .fichas{flex-direction:column;align-items:center}
+}
+
+/* ---------- player ---------- */
+dialog{border:7px solid var(--tinta);padding:0;background:var(--tinta);margin:auto;max-width:96vw;overflow:hidden}
+dialog::backdrop{background:rgba(22,35,63,.86)}
+dialog video{display:block;height:min(84vh,calc((96vw - 14px)*16/9));aspect-ratio:9/16;max-width:100%}
+dialog button{display:block;width:100%;border:0;background:var(--tomate);color:#fff;font-family:var(--pixel);font-weight:400;font-size:28px;line-height:1;padding:10px}
+
+@media(max-width:820px){
+  .topo{gap:16px;font-size:23px}
+  .titulo{top:max(84px,12%)}
+  .titulo p{max-width:84vw}
+  .mesa{grid-template-columns:minmax(0,1fr);gap:62px}
+  .fases{padding-bottom:250px}
+  .grade{gap:11px}
+  .tela{width:min(62vw,44vh);margin:34px auto 0}
+  .ficha{min-height:0}
+  .grade{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+/* ---------- celular: tudo um pouco menor, e o topo sempre em uma linha, acima do nome ---------- */
+@media(max-width:600px){
+  .abertura{border-bottom-width:6px}.titulo h1{min-height:min(31.2vw,25vh)}
+  .topo{gap:clamp(10px,3.6vw,16px);justify-content:space-between;padding:8px 16px;font-size:clamp(16px,5.2vw,20px);white-space:nowrap}
+  .chamada p{max-width:214px}
+  .topo a{padding:12px 0;line-height:20px}
+  .topo a{text-underline-offset:3px}
+  .titulo{top:max(68px,11%)}
+  .titulo p,.recado{text-wrap:balance}
+  .titulo p{font-size:13.5px;padding:6px 11px;border-width:3px;margin-top:14px}
+  .start{font-size:23px;border-width:4px;padding:9px 17px;margin-top:16px;box-shadow:4px 4px 0 var(--tinta)}
+  .mesa{gap:54px}
+  .tela{width:min(56vw,40vh)}
+  .tela::before{inset:-18px -20px;border-width:5px}.tela::after{inset:-28px -15px}
+  .tela>button{border-width:5px}
+  .tela .ver{font-size:23px;padding:10px}
+  .ficha h2{font-size:42px}
+  .ficha p{font-size:16px;margin-top:8px}
+  .escolha{font-size:24px;margin:20px 0 10px}
+  .grade{gap:9px}
+  .grade button{border-width:3px;outline-width:2px;box-shadow:4px 4px 0 rgba(190,110,90,.45)}
+  .grade button[aria-pressed=true]{outline-width:4px}
+  .hora-noite .grade button{box-shadow:4px 4px 0 rgba(18,22,66,.5)}
+  .zap{font-size:23px;border-width:4px;padding:10px 16px;margin-top:26px;box-shadow:4px 4px 0 var(--tinta)}
+  .sobre{padding-top:56px;padding-bottom:56px}
+  .ficha-rpg{padding:22px 18px;gap:22px;border-width:5px;box-shadow:inset 0 0 0 4px #fff6e6,inset 0 0 0 7px #b9a8e6,7px 7px 0 rgba(27,31,78,.5)}
+  .perfil{width:min(190px,62%)}.perfil canvas{border-width:5px}
+  .nivel{font-size:23px;padding:8px}
+  .dados dl div{grid-template-columns:86px minmax(0,1fr);gap:8px;padding:6px 0}
+  .dados dt{font-size:22px}.dados dd{font-size:15px}
+  .ficha-rpg h3{font-size:27px;margin-bottom:8px}
+  #poderes button{font-size:24px}#poderes button::before{top:10px}
+  .balao{border-width:4px;padding:15px 16px;min-height:170px}.balao p{font-size:17px}
+  #fitas{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}#fitas button{font-size:12px}#fitas img{border-width:3px}
+  .mochila ul{gap:8px}.mochila li{font-size:21px;border-width:3px;padding:7px 11px}
+  .contato{min-height:76vh;padding-top:30px}
+  .contato h2{font-size:clamp(50px,16vw,62px);text-shadow:4px 4px 0 #1b1f4e}
+  .conta{font-size:80px;text-shadow:4px 4px 0 #1b1f4e}
+  .recado{font-size:17px;text-shadow:2px 2px 0 #1b1f4e}
+  .fichas{gap:15px;margin-top:22px}.fichas .zap{box-shadow:4px 4px 0 #1b1f4e}
+  dialog button{font-size:24px}
+}
+/* ---------- telas bem estreitas ---------- */
+@media(max-width:360px){
+  .sobre{padding-left:10px;padding-right:10px}
+  .ficha-rpg{padding:20px 14px}
+  .dados dl div{grid-template-columns:68px minmax(0,1fr);gap:8px}
+  .dados dt{font-size:18px}.dados dd{font-size:13px}
+  .balao{padding:12px}.balao p{font-size:15px}
+  #fitas{grid-template-columns:repeat(2,minmax(0,1fr))}#fitas button{font-size:11.5px}
+  #poderes button{font-size:21px;padding-left:28px;padding-right:0}#poderes button::before{left:6px;top:9px}
+  .ficha h2{font-size:34px}
+  .mochila li{font-size:18px;padding:6px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="#">sabrina rodriguez<span>.</span></a>
-  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  <a class="btn p sm" href="#contact">Hire me</a>
-</div></nav>
 
-<header class="hero"><div class="wrap">
-  <div>
-    <div class="eyebrow"><i></i><span>Available for international projects</span></div>
-    <h1>Videos that<br><span class="rot"><span>hook.</span><span>explain.</span><span>sell.</span><span>move.</span></span><br><em>made</em> with rhythm.</h1>
-    <p class="lead">I'm <b>Sabrina Rodriguez</b>, co-founder of <b>Nexus Studio</b>. We create <b>motion graphics, kinetic typography</b>, documentaries, campaigns and talking-head videos for brands and experts, working remotely with clients around the world.</p>
-    <div class="cta">
-      <a class="btn p" href="#work">See my work ↓</a>
-      <a class="btn s" href="#contact">Get in touch</a>
+<header class="abertura" id="abertura">
+  <canvas id="jogo" aria-hidden="true"></canvas>
+  <div class="topo"><a href="https://wa.me/5548988243825?text=Oi%2C%20Sabrina!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20falar%20de%20um%20v%C3%ADdeo." target="_blank" rel="noopener" aria-label="Contato pelo WhatsApp">Contato</a><a href="#fases">Pular pros vídeos</a></div>
+  <div class="titulo">
+    <h1 id="nome" aria-label="Sabrina Rodriguez"></h1>
+    <div class="chamada"><p>Edito vídeo. Corro, corto e pulo a parte chata.</p>
+    <button class="start" id="start">Press start</button></div>
+  </div>
+</header>
+
+<main class="fases" id="fases">
+  <canvas id="areia" aria-hidden="true"></canvas>
+  <div class="mesa">
+    <div class="tela">
+      <button id="abrir"><video id="previa" muted loop playsinline preload="metadata"></video><span class="ver">Ver com som</span></button>
     </div>
-    <ul class="stats">
-      <li><b data-count="18">18</b><span>projects shown</span></li>
-      <li><b data-count="6">6</b><span>brands served</span></li>
-      <li><b>9:16 · 16:9</b><span>every format</span></li>
-    </ul>
+    <div>
+      <div class="ficha" aria-live="polite"><h2 id="vt"></h2><p id="vd"></p></div>
+      <p class="escolha">Escolha seu vídeo</p>
+      <ul class="grade" id="grade"></ul>
+      <a class="zap" href="https://wa.me/5548988243825?text=Oi%2C%20Sabrina!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20v%C3%ADdeo%20assim." target="_blank" rel="noopener">Quero um vídeo assim: chamar no WhatsApp</a>
+    </div>
   </div>
-  <div class="phones" id="phones"></div>
-</div></header>
+</main>
 
-<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
-
-<section id="work"><div class="wrap">
-  <div class="head"><h2>Selected <em>work</em></h2>
-    <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="motion">Motion graphics</button><button data-f="doc">Documentary</button><button data-f="camp">Campaigns</button><button data-f="th">Talking head</button></div></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<section class="services" id="services"><div class="wrap">
-  <div class="head"><h2>What we <em>do</em></h2><p class="sub">From a raw recording to a finished video, ready to post or run as an ad.</p></div>
-  <div class="svc">
-    <article class="reveal"><span class="ic">✦</span><h3>Motion graphics</h3><p>Kinetic typography, 3D and UI animation that turn ideas into visuals people remember.</p></article>
-    <article class="reveal"><span class="ic">◉</span><h3>Talking head</h3><p>Expert content edited with a strong hook, clean cuts and on-screen text that keeps viewers watching.</p></article>
-    <article class="reveal"><span class="ic">▲</span><h3>Ads &amp; campaigns</h3><p>Short creatives for Meta and TikTok, delivered with variations for A/B testing.</p></article>
-    <article class="reveal"><span class="ic">◐</span><h3>Documentary</h3><p>Brand stories and mini-docs with real people, built around emotion and narrative.</p></article>
-  </div>
-</div></section>
-
-<section class="process" id="process"><div class="wrap">
-  <div class="head"><h2>How we <em>work</em></h2><p class="sub">Simple, remote and clear at every step.</p></div>
-  <ol class="steps">
-    <li class="reveal"><b>01</b><h3>Brief</h3><p>You share the goal, the footage and references. We align on format, length and deadline.</p></li>
-    <li class="reveal"><b>02</b><h3>Edit</h3><p>We cut for rhythm, add motion, color and sound design.</p></li>
-    <li class="reveal"><b>03</b><h3>Review</h3><p>You get a preview link and send notes. Revisions are included.</p></li>
-    <li class="reveal"><b>04</b><h3>Delivery</h3><p>Final files in every format you need, ready to publish.</p></li>
-  </ol>
-</div></section>
-
-<section class="about" id="about"><div class="wrap">
-  <div>
-    <h2>Work with <em>intent.</em></h2>
-    <p class="big">Every video has a goal: <em>engage, inform, sell or move people.</em> We edit around it, with a strong hook, natural speech rhythm and motion that highlights what the viewer needs to remember.</p>
-    <div class="tools"><span>After Effects</span><span>Premiere Pro</span><span>CapCut</span><span>Remotion</span><span>Claude (cut automation)</span><span>Higgsfield (B-roll)</span><span>Color</span><span>Audio</span></div>
-  </div>
-  <ul class="facts">
-    <li><span>Role</span><span>Co-founder, Nexus Studio</span></li>
-    <li><span>Ads</span><span>Meta and TikTok ads, with A/B test variations</span></li>
-    <li><span>Formats</span><span>Vertical (9:16) and landscape (16:9)</span></li>
-    <li><span>Location</span><span>Santa Catarina, Brazil (UTC−3)</span></li>
-    <li><span>Languages</span><span>Portuguese and English</span></li>
-  </ul>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-  <div class="eyebrow" style="justify-content:center"><i></i><span>Open to jobs and freelance work</span></div>
-  <h2>Let's work<br><em>together?</em></h2>
-  <div class="cta">
-    <a class="btn p" href="https://wa.me/5548988118235" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn s" href="mailto:sabrinarodriguezrojas@hotmail.com">Email</a>
-  </div>
-  <p class="direct"><a href="mailto:sabrinarodriguezrojas@hotmail.com">sabrinarodriguezrojas@hotmail.com</a><span class="dot"> · </span><a href="https://wa.me/5548988118235" target="_blank" rel="noopener">+55 48 98811-8235</a></p>
-  <p class="tz">Based in Brazil (UTC−3) · working with clients in any time zone</p>
-</div></section>
-
-<footer><div class="wrap"><span>© <span id="year">2026</span> Sabrina Rodriguez</span><span>Co-founder of Nexus Studio</span></div></footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <button class="x" id="modalX" aria-label="Close">×</button>
-  <button class="nav-v prev" id="prevV" aria-label="Previous video">‹</button><button class="nav-v next" id="nextV" aria-label="Next video">›</button>
-  <div class="box"><div id="player"></div><div class="txt"><h3 id="mt"></h3><p id="mp"></p>
-    <a class="btn p" href="#contact" id="modalCta">I want something like this</a></div></div>
+<div class="mar" id="mar">
+  <canvas id="agua" aria-hidden="true"></canvas>
+  <section class="sobre" id="sobre">
+    <div class="ficha-rpg">
+      <div class="perfil">
+        <canvas id="retrato" aria-hidden="true"></canvas>
+        <p class="nivel">Jogadora 1</p>
+      </div>
+      <div class="dados">
+        <h2 aria-label="Sabrina Rodriguez"><span id="nome-ficha"></span></h2>
+        <dl>
+          <div><dt>Classe</dt><dd>Editora de vídeo e motion</dd></div>
+          <div><dt>Guilda</dt><dd>Nexus Studio, cofundadora</dd></div>
+          <div><dt>Mapa</dt><dd>Florianópolis, Santa Catarina, Brasil</dd></div>
+          <div><dt>Missões</dt><dd>Vídeo de especialista, anúncio e documentário</dd></div>
+          <div><dt>Idiomas</dt><dd>Português, inglês e espanhol</dd></div>
+          <div><dt>Fraqueza</dt><dd>Só mais <span style="display:inline-block">uma alteraçãozinha</span></dd></div>
+        </dl>
+      </div>
+      <div class="golpes">
+        <h3>Poderes</h3>
+        <div id="poderes"></div>
+        <div class="balao"><p id="fala" aria-live="polite"></p><ul id="fitas"></ul></div>
+      </div>
+      <div class="mochila">
+        <h3>Na mochila</h3>
+        <ul><li>After Effects</li><li>Premiere Pro</li><li>CapCut</li><li>Remotion</li><li>Higgsfield</li><li>Photoshop</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="contato" id="contato">
+    <h2>Continue?</h2>
+    <p class="conta" id="conta" aria-hidden="true">10</p>
+    <p class="recado" id="recado">Coloca uma ficha e me conta do seu vídeo.</p>
+    <div class="fichas">
+      <a class="zap" href="https://wa.me/5548988243825?text=Oi%2C%20Sabrina!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20falar%20de%20um%20v%C3%ADdeo." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="zap claro" href="mailto:sabrina.rojas@gmail.com?subject=Quero%20um%20v%C3%ADdeo&amp;body=Oi%2C%20Sabrina!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20falar%20de%20um%20v%C3%ADdeo.">Mandar e-mail</a>
+    </div>
+  </section>
 </div>
-<a class="wa" href="https://wa.me/5548988118235" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
-<script src="assets/app.js?v=5"></script>
+
+<div class="virada" id="virada" aria-hidden="true"><i></i><b>AÇÃO!</b></div>
+<dialog id="player" aria-label="Player de vídeo"><video id="filme" controls playsinline></video><button id="fechar">Fechar</button></dialog>
+
+<script src="cenario.js?v=18"></script>
+<script>
+(function(){
+  var calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var $=function(id){return document.getElementById(id)};
+
+
+  /* ---------- vídeos ---------- */
+  var RAIZ="https://1ch1g00o.github.io/sabrina/"; // provisório: voltar para "" quando covers/ e videos/ estiverem neste repositório
+  var V=[ // arquivo, título, crédito, segundos, cor da toalha
+    ["raiva-de-ter-problemas","Raiva de ter problemas","Tesselar",25,"#ffb3bd"],
+    ["familia-silva","Família Silva","Coopermin, mini-doc",171,"#93d64b"],
+    ["wolf-control-v3","Wolf Control","Anúncio de produto em 3D",22,"#f0c983"],
+    ["estar-presente","Estar presente","Isabela, tipografia e ilustração",71,"#ffc38f"],
+    ["jogo-emocional","Jogo emocional","Tesselar",58,"#a9a8ff"],
+    ["dividas","Dívidas","Ribeiros Advogados, motion",78,"#f0c983"],
+    ["viuva","Viúva","Ribeiros Advogados, colagem",60,"#ffb3bd"],
+    ["baru-menu-novo","Menu novo","Baru, vídeo de comida",82,"#ffc38f"],
+    ["zenaide","Zenaide","Coopermin, mini-doc",147,"#93d64b"],
+    ["imposto-zero","Imposto zero","M.A., conteúdo tributário",52,"#a9a8ff"],
+    ["divorcio-lento","Divórcio lento","Ribeiros Advogados, tipografia e 3D",33,"#f0c983"],
+    ["spassus-dia-dos-namorados","Dia dos Namorados","Spassus, campanha",62,"#ffb3bd"],
+    ["criativos-150","Criativos por R$150","Ichigo Studio, anúncio",40,"#93d64b"],
+    ["polparia","Polparia","Coopermin, mini-doc",115,"#ffc38f"],
+    ["golpes-digitais","Golpes digitais","Ribeiros Advogados",70,"#a9a8ff"],
+    ["coopermin-institucional","Coopermin","Documentário institucional",198,"#93d64b"],
+    ["patrimonio-do-falecido","Patrimônio do falecido","Motion graphics",32,"#f0c983"],
+    ["cobrado-novamente","Cobrado novamente","Ribeiros Advogados",65,"#ffb3bd"]
+  ];
+  var atual=-1,naTela=false,previa=$("previa"),filme=$("filme"),dlg=$("player");
+  function tempo(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+  function toca(){if(naTela&&!calmo&&!dlg.open){var u=RAIZ+"videos/"+V[atual][0]+".mp4";if(previa.getAttribute("src")!==u)previa.src=u;var p=previa.play();if(p)p.catch(function(){})}}
+  function escolhe(i){
+    if(i===atual)return;atual=i;var v=V[i];
+    $("vt").textContent=v[1];$("vd").textContent=v[2]+" · "+tempo(v[3]);
+    $("fases").style.setProperty("--cor",v[4]);
+    $("abrir").setAttribute("aria-label","Ver com som: "+v[1]);
+    previa.poster=RAIZ+"covers/"+v[0]+".jpg";if(!naTela)previa.removeAttribute("src");toca();
+    botoes.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});
+  }
+  function abre(){previa.pause();filme.poster=previa.poster;filme.src=RAIZ+"videos/"+V[atual][0]+".mp4";dlg.showModal();var p=filme.play();if(p)p.catch(function(){})}
+  var espera;
+  var botoes=V.map(function(v,i){
+    var li=document.createElement("li"),b=document.createElement("button"),im=document.createElement("img");
+    im.dataset.src=RAIZ+"covers/"+v[0]+".jpg";im.alt=v[1];b.appendChild(im);li.appendChild(b);$("grade").appendChild(li);
+    // no mouse: passar escolhe, clicar abre. No toque: o primeiro toque só escolhe.
+    b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){clearTimeout(espera);espera=setTimeout(function(){escolhe(i)},90)}});
+    b.addEventListener("pointerleave",function(){clearTimeout(espera)});
+    b.addEventListener("click",function(){clearTimeout(espera);if(i===atual)abre();else escolhe(i)});
+    b.addEventListener("keydown",function(e){
+      var d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();
+      var n=(i+d+V.length)%V.length;botoes[n].focus();escolhe(n)});
+    return b;
+  });
+  escolhe(0);
+  /* usado pelos poderes da ficha (mar.js) */
+  function indice(arq){for(var i=0;i<V.length;i++)if(V[i][0]===arq)return i}
+  window.Videos={acha:function(arq){var v=V[indice(arq)];return {titulo:v[1],capa:RAIZ+"covers/"+v[0]+".jpg"}},ver:function(arq){escolhe(indice(arq));abre()}};
+  /* as capas só baixam quando a pessoa está chegando perto delas */
+  var perto=new IntersectionObserver(function(e){if(!e[e.length-1].isIntersecting)return;perto.disconnect();$("grade").querySelectorAll("img").forEach(function(im){im.src=im.dataset.src})},{rootMargin:"450px"});perto.observe($("grade"));
+  $("abrir").onclick=abre;$("fechar").onclick=function(){dlg.close()};
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener("close",function(){filme.pause();filme.removeAttribute("src");filme.load();toca()});
+  new IntersectionObserver(function(e){naTela=e[0].isIntersecting;if(naTela)toca();else previa.pause()},{threshold:.15}).observe($("fases"));
+
+  /* ---------- start ---------- */
+  $("start").onclick=function(){
+    var alvo=$("fases");
+    if(calmo){alvo.scrollIntoView();return}
+    var t=$("virada");if(t.classList.contains("vai"))return;t.classList.add("vai");
+    setTimeout(function(){alvo.scrollIntoView({behavior:"instant"})},430);
+    setTimeout(function(){t.classList.remove("vai")},1000);
+  };
+
+})();
+</script>
+<script src="jogo.js?v=18"></script>
+<script src="areia.js?v=18"></script>
+<script src="retrato.js?v=18"></script>
+<script src="mar.js?v=18"></script>
 </body>
 </html>
